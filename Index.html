@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Prodaja polovnih instrumenata i muzičke opreme" />
+    <title>Polovni Instrumenti - Prodaja</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="locked">
+
+    <!-- LOGIN MODAL -->
+    <div class="overlay" id="loginOverlay">
+        <div class="login-modal">
+            <h2>Prijava</h2>
+            <input type="email" id="email" placeholder="Email" required />
+            <input type="password" id="password" placeholder="Lozinka" required />
+            <div>
+                <button onclick="login()">Prijavi se</button>
+                <button onclick="cancelLogin()">Otkaži</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SADRŽAJ STRANICE -->
+    <div id="main-content">
+        <header>
+            <h1>Polovni Instrumenti</h1>
+            <p>Najbolji izbor polovnih muzičkih instrumenata po povoljnim cenama!</p>
+            <!-- Dugme postavi oglas -->
+            <button class="postavi-oglas-dugme" id="uploadBtn">+ Postavi oglas</button>
+            <!-- Skriveni input za fajl -->
+            <input type="file" id="fileInput" style="display:none" multiple />
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#gitarama">Gitare</a></li>
+                <li><a href="#bubnjevi">Bubnjevi</a></li>
+                <li><a href="#klaviri">Klaviri</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+        </nav>
+
+        <section id="gitarama">
+            <h2>Polovne Gitare</h2>
+            <div>
+                <img
+                    src="guitar1.jpg"
+                    alt="Gitara 1"
+                    class="instrument"
+                    data-title="Gitara Fender"
+                    data-price="Cena: 45,000 RSD"
+                    data-description="Polovno, u odličnom stanju!"
+                />
+                <h3>Gitara Fender</h3>
+                <p>Cena: 45,000 RSD</p>
+                <p>Polovno, u odličnom stanju!</p>
+            </div>
+            <div>
+                <img
+                    src="guitar2.jpg"
+                    alt="Gitara 2"
+                    class="instrument"
+                    data-title="Gitara Yamaha"
+                    data-price="Cena: 35,000 RSD"
+                    data-description="Skoro kao nova!"
+                />
+                <h3>Gitara Yamaha</h3>
+                <p>Cena: 35,000 RSD</p>
+                <p>Skoro kao nova!</p>
+            </div>
+        </section>
+
+        <section id="bubnjevi">
+            <h2>Polovni Bubnjevi</h2>
+            <div>
+                <img
+                    src="drums1.jpg"
+                    alt="Bubnjevi 1"
+                    class="instrument"
+                    data-title="Set bubnjeva Pearl"
+                    data-price="Cena: 85,000 RSD"
+                    data-description="Izuzetno očuvani."
+                />
+                <h3>Set bubnjeva Pearl</h3>
+                <p>Cena: 85,000 RSD</p>
+                <p>Izuzetno očuvani.</p>
+            </div>
+        </section>
+
+        <section id="klaviri">
+            <h2>Polovni Klaviri</h2>
+            <div>
+                <img
+                    src="piano1.jpg"
+                    alt="Klavir 1"
+                    class="instrument"
+                    data-title="Klavir Yamaha"
+                    data-price="Cena: 150,000 RSD"
+                    data-description="Izvanredno očuvano, sa garancijom!"
+                />
+                <h3>Klavir Yamaha</h3>
+                <p>Cena: 150,000 RSD</p>
+                <p>Izvanredno očuvano, sa garancijom!</p>
+            </div>
+        </section>
+
+        <section id="kontakt">
+            <h2>Kontakt</h2>
+            <p>Za više informacija, kontaktirajte nas putem emaila ili poziva.</p>
+            <p>Email: info@polovniinstrumenti.rs</p>
+            <p>Telefon: 064 123 4567</p>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 Polovni Instrumenti. Sva prava zadržana.</p>
+        </footer>
+    </div>
+
+    <!-- MODAL ZA DETALJE INSTRUMENTA -->
+    <div id="instrumentModal" class="modal-overlay" style="display:none;">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalPrice"></p>
+            <p id="modalDescription"></p>
+        </div>
+    </div>
+
+    <script>
+        // LOGIN FUNKCIJE
+        function login() {
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            if (email && password) {
+                alert(`Dobrodošli, ${email}!`);
+                document.getElementById('loginOverlay').style.display = 'none';
+                document.body.classList.remove('locked');
+            } else {
+                alert('Molimo unesite email i lozinku.');
+            }
+        }
+
+        function cancelLogin() {
+            alert('Pristup bez prijave.');
+            document.getElementById('loginOverlay').style.display = 'none';
+            document.body.classList.remove('locked');
+        }
+
+        // MODAL ZA INSTRUMENTE
+        function openModal(title, price, description) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalPrice').textContent = price;
+            document.getElementById('modalDescription').textContent = description;
+            document.getElementById('instrumentModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('instrumentModal').style.display = 'none';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Dodaj event listener na sve slike instrumenata
+            const instrumentImages = document.querySelectorAll('.instrument');
+
+            instrumentImages.forEach((img) => {
+                img.addEventListener('click', () => {
+                    const title = img.dataset.title;
+                    const price = img.dataset.price;
+                    const description = img.dataset.description;
+                    openModal(title, price, description);
+                });
+            });
+
+            // Klik na dugme "Postavi oglas" da otvori file browser
+            const uploadBtn = document.getElementById('uploadBtn');
+            const fileInput = document.getElementById('fileInput');
+
+            uploadBtn.addEventListener('click', () => {
+                fileInput.click();
+            });
+
+            // Opcionalno: kada se fajl izabere, možeš tu da uradiš nešto
+            fileInput.addEventListener('change', (e) => {
+                if (fileInput.files.length > 0) {
+                    alert(`Izabrano fajlova: ${fileInput.files.length}`);
+                    // Ovde možeš da dodaš upload logiku
+                }
+            });
+        });
+    </script>
+</body>
+</html>
